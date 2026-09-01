@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { format, addDays, startOfDay, startOfWeek, endOfWeek, eachDayOfInterval } from 'date-fns';
-import { COURTS, ADVANCE_BOOKING_DAYS, SLOT_DURATION_MINUTES, TimeSlot } from '../types';
+import { COURTS, ADVANCE_BOOKING_DAYS, TimeSlot } from '../types';
 import { generateTimeSlots } from '../store';
-import { ChevronLeftIcon, ChevronRightIcon, WrenchIcon } from './Icons';
+import { ChevronLeftIcon, WrenchIcon } from './Icons';
 
 type ViewMode = 'day' | 'week';
 
@@ -15,7 +15,7 @@ export default function DaySchedule() {
   const today = startOfDay(new Date());
   const [selectedDate, setSelectedDate] = useState(today);
   const [viewMode, setViewMode] = useState<ViewMode>('day');
-  const [refreshKey, setRefreshKey] = useState(0);
+  const [refreshKey] = useState(0);
 
   const dateStr = format(selectedDate, 'yyyy-MM-dd');
 

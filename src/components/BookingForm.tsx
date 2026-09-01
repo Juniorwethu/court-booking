@@ -5,8 +5,6 @@ import {
   COURTS,
   SLOT_DURATION_MINUTES,
   MAX_BOOKING_SLOTS,
-  BOOKING_END_HOUR,
-  BOOKING_END_MINUTE,
 } from '../types';
 import { generateTimeSlots, canBookSlot, createBooking } from '../store';
 import { ChevronLeftIcon, CheckCircleIcon } from './Icons';

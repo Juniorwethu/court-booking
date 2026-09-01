@@ -1,15 +1,13 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CalendarIcon, SettingsIcon, WrenchIcon, SearchIcon, ChevronLeftIcon } from './Icons';
-import { format, addDays, parse, startOfWeek, endOfWeek, eachDayOfInterval, subDays } from 'date-fns';
-import { COURTS, Booking, CourtType } from '../types';
+import { ChevronLeftIcon } from './Icons';
+import { format, subDays } from 'date-fns';
+import { COURTS } from '../types';
 import {
-  getBookings,
   getBookingsForDate,
   adminCancelBooking,
   verifyAdminPin,
   createBooking,
-  generateTimeSlots,
   getMaintenanceReports,
   resolveMaintenanceReport,
   getUsageStats,

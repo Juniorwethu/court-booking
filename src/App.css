@@ -1327,27 +1327,38 @@ h1, h2, h3, h4, .nav-brand, .btn {
   background: var(--bg-hero);
   position: relative;
   padding: 4rem 1.5rem 5rem;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 2rem;
   overflow: hidden;
 }
 
 .hero::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: radial-gradient(ellipse at 30% 20%, rgba(201,168,76,0.15) 0%, transparent 60%),
               radial-gradient(ellipse at 70% 80%, rgba(201,168,76,0.08) 0%, transparent 50%);
   pointer-events: none;
 }
 
-.hero-content {
+.hero-content,
+.hero-spotlight,
+.hero-wave {
   position: relative;
   z-index: 2;
-  max-width: 600px;
+}
+
+.hero-content {
+  max-width: 620px;
   margin: 0 auto;
+  text-align: left;
+}
+
+.hero-spotlight {
+  display: flex;
+  justify-content: center;
 }
 
 .hero-badge {
@@ -1367,7 +1378,7 @@ h1, h2, h3, h4, .nav-brand, .btn {
 }
 
 .hero h1 {
-  font-size: 2.75rem;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
   font-weight: 800;
   color: white;
   margin-bottom: 0.75rem;
@@ -1376,17 +1387,140 @@ h1, h2, h3, h4, .nav-brand, .btn {
 }
 
 .hero-subtitle {
-  color: rgba(255,255,255,0.75);
-  font-size: 1.1rem;
+  color: rgba(255,255,255,0.8);
+  font-size: 1.05rem;
   line-height: 1.7;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
+  max-width: 540px;
+}
+
+.sport-switcher {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.sport-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.8);
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sport-pill:hover,
+.sport-pill.active {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(201,168,76,0.8);
+  color: white;
+  transform: translateY(-1px);
 }
 
 .hero-actions {
   display: flex;
   gap: 0.75rem;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
+}
+
+.hero-actions .btn-lg {
+  width: auto;
+  min-width: 180px;
+  margin-top: 0;
+}
+
+.hero-spotlight {
+  width: 100%;
+}
+
+.spotlight-card {
+  width: min(100%, 420px);
+  background: rgba(10, 18, 13, 0.28);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 20px;
+  padding: 1.25rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+
+.spotlight-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  color: white;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.status-pill {
+  background: rgba(39, 169, 96, 0.18);
+  color: #dfffe9;
+  border: 1px solid rgba(130, 236, 165, 0.3);
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.mini-stat {
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 0.8rem 0.65rem;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.mini-stat strong {
+  display: block;
+  font-size: 1.2rem;
+  color: white;
+  margin-bottom: 0.2rem;
+}
+
+.mini-stat span {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.availability-list {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.availability-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(255,255,255,0.82);
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 0.58rem 0.7rem;
+}
+
+.availability-list .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(201,168,76,0.7);
 }
 
 .hero-wave {
@@ -1394,7 +1528,6 @@ h1, h2, h3, h4, .nav-brand, .btn {
   bottom: -1px;
   left: 0;
   right: 0;
-  z-index: 1;
 }
 
 .hero-wave svg {
@@ -1492,13 +1625,19 @@ h1, h2, h3, h4, .nav-brand, .btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   cursor: pointer;
   transition: var(--transition);
   text-align: center;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--gray-700);
+}
+
+.quick-link-card small {
+  color: var(--gray-500);
+  font-size: 0.72rem;
+  font-weight: 500;
 }
 
 .quick-link-card:hover {
